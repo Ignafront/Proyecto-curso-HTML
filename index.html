@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moto Compare</title>
+<link rel="icon" href="favicon.ico">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0f0f10;
+    color: #e5e5e5;
+}
+
+h1 {
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    padding: 20px;
+    color: #111;
+    text-align: center;
+    font-size: 26px;
+}
+
+ul {
+    display: flex;
+    justify-content: center;
+    background: #1a1a1d;
+    list-style: none;
+}
+
+li a {
+    display: block;
+    padding: 14px 20px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+li a:hover,
+.active {
+    background: #ff7a18;
+    color: #111;
+}
+
+h2 {
+    margin: 30px 20px 10px;
+    text-align: center;
+    color: #ff7a18;
+}
+
+p {
+    max-width: 700px;
+    margin: 10px auto;
+    text-align: center;
+    line-height: 1.6;
+    color: #cfcfcf;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: #333;
+    margin: 25px auto;
+    width: 80%;
+}
+
+.motos-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 40px 20px;
+}
+
+.moto-card {
+    width: 280px;
+    height: 320px;
+    background: #1a1a1d;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.moto-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 15px rgba(255,122,24,0.5);
+}
+
+.moto-card h3 {
+    color: #ffb347;
+    font-size: 18px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-container {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.footer {
+    background: #1a1a1d;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>COMPARADOR DE MOTOS</h1>
+
+<ul>
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="comparar.html">Comparar</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+</ul>
+
+
+<p>
+MotoCompare es una herramienta simple para comparar motocicletas de forma clara y rápida.
+Pensada para ayudarte a tomar mejores decisiones antes de comprar.
+</p>
+
+<hr>
+
+<p>
+Podés analizar potencia, consumo, tecnología y más en un solo lugar,
+sin perder tiempo buscando información dispersa.
+</p>
+
+<div class="motos-container">
+
+<article class="moto-card">
+    <h3>Pulsar NS200 Fi</h3>
+    <div class="img-container">
+        <img src="/assets/img/Pulsar-ns-200-ngra-01.webp" alt="Pulsar NS200">
+    </div>
+</article>
+
+<article class="moto-card">
+    <h3>TVS Apache RTR 200 Fi</h3>
+    <div class="img-container">
+        <img src="/assets/img/APACHE-RTR-200-FI-NEGRO-DORADO-2.webp" alt="Apache 200">
+    </div>
+</article>
+
+<article class="moto-card">
+    <h3>Yamaha FZ 25</h3>
+    <div class="img-container">
+        <img src="/assets/img/fz25.webp" alt="Yamaha FZ 25">
+    </div>
+</article>
+
+<article class="moto-card">
+    <h3>KTM Duke 200</h3>
+    <div class="img-container">
+        <img src="/assets/img/duke200.webp" alt="KTM Duke 200">
+    </div>
+</article>
+
+</div>
+
+<footer class="footer">
+<p>© 2026 MotoCompare</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moto Compare</title>
+<link rel="icon" href="favicon.ico">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0f0f10;
+    color: #e5e5e5;
+}
+
+h1 {
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    padding: 20px;
+    text-align: center;
+    color: #111;
+    font-size: 26px;
+}
+
+ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    background: #1a1a1d;
+}
+
+li a {
+    display: block;
+    padding: 14px 20px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+li a:hover,
+.active {
+    background: #ff7a18;
+    color: #111;
+}
+
+h2 {
+    text-align: center;
+    margin: 30px 0 10px;
+    color: #ff7a18;
+}
+
+.tabla-container {
+    overflow-x: auto;
+    padding: 0 15px 20px;
+}
+
+.tabla-comparacion {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background: #1a1a1d;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+}
+
+.tabla-comparacion th {
+    background: #ff7a18;
+    color: #111;
+    border-right: 1px solid rgba(0,0,0,0.25);
+}
+
+.tabla-comparacion th:first-child {
+    background: #ff8c2a;
+}
+
+.tabla-comparacion td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #2a2a2d;
+    font-size: 14px;
+}
+
+.tabla-comparacion td:first-child {
+    text-align: left;
+    color: #ffb347;
+    font-weight: bold;
+    padding-left: 15px;
+}
+
+.tabla-comparacion tr:nth-child(even) {
+    background: #18181a;
+}
+
+.tabla-comparacion tr:hover {
+    background: #222;
+    transition: 0.2s;
+}
+
+.tabla-comparacion img {
+    width: 110px;
+    height: 80px;
+    object-fit: contain;
+    background: #111;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.footer {
+    background: #1a1a1d;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>CARACTERÍSTICAS COMPLETAS</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a class="active" href="#">Características</a></li>
+<li><a href="comparar.html">Comparar</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+
+<h2>Comparación detallada</h2>
+
+<div class="tabla-container">
+
+<table class="tabla-comparacion">
+
+<thead>
+<tr>
+<th>Características</th>
+<th>Pulsar NS200</th>
+<th>Apache RTR 200</th>
+<th>Yamaha FZ 25</th>
+<th>KTM Duke 200</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Imagen</td>
+<td><img src="/assets/img/Pulsar-ns-200-ngra-01.webp"></td>
+<td><img src="/assets/img/APACHE-RTR-200-FI-NEGRO-DORADO-2.webp"></td>
+<td><img src="/assets/img/fz25.webp"></td>
+<td><img src="/assets/img/duke200.webp"></td>
+</tr>
+
+<tr><td>Motor</td><td>199.5 cc DOHC, 4 válvulas</td><td>197 cc, 4 válvulas</td><td>249 cc SOHC, 2 válvulas</td><td>199.5 cc DOHC</td></tr>
+<tr><td>Potencia</td><td>24.5 HP</td><td>20.5 HP</td><td>20.8 HP</td><td>25 HP</td></tr>
+<tr><td>Torque</td><td>18.7 Nm</td><td>17.25 Nm</td><td>20.1 Nm</td><td>19.3 Nm</td></tr>
+<tr><td>Velocidad máxima</td><td>~136 km/h</td><td>~130 km/h</td><td>~135 km/h</td><td>~140 km/h</td></tr>
+<tr><td>Aceleración</td><td>Más agresiva</td><td>Más progresiva</td><td>Lineal</td><td>Muy agresiva</td></tr>
+
+<tr><td>Refrigeración</td><td>Líquida</td><td>Aceite</td><td>Aire + aceite</td><td>Líquida</td></tr>
+<tr><td>Caja de cambios</td><td>6 marchas</td><td>5 marchas</td><td>5 marchas</td><td>6 marchas</td></tr>
+<tr><td>Embrague</td><td>Antirrebote</td><td>Slipper clutch</td><td>Convencional</td><td>Antirrebote</td></tr>
+
+<tr><td>Chasis</td><td>Perimetral de acero</td><td>Doble cuna</td><td>Diamante</td><td>Treillis</td></tr>
+
+<tr><td>Suspensión delantera</td><td>USD</td><td>Showa</td><td>Telescópica</td><td>WP invertida</td></tr>
+<tr><td>Suspensión trasera</td><td>Mono</td><td>Mono</td><td>Mono</td><td>Mono WP</td></tr>
+
+<tr><td>Frenos</td><td>ABS doble canal</td><td>ABS doble canal</td><td>ABS</td><td>ABS</td></tr>
+
+<tr><td>Peso</td><td>156 kg</td><td>152 kg</td><td>153 kg</td><td>159 kg</td></tr>
+
+<tr><td>Consumo</td><td>30-35 km/l</td><td>35-40 km/l</td><td>35-40 km/l</td><td>30-35 km/l</td></tr>
+
+<tr><td>Tecnología</td><td>Básica</td><td>Avanzada</td><td>Básica</td><td>Media</td></tr>
+
+<tr><td>Comodidad</td><td>Media</td><td>Alta</td><td>Muy alta</td><td>Media</td></tr>
+
+<tr><td>Uso ideal</td><td>Ruta</td><td>Ciudad</td><td>Confort</td><td>Deportivo</td></tr>
+
+<tr><td>Precio</td><td>4200 USD</td><td>4500 USD</td><td>4800 USD</td><td>5000 USD</td></tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<footer class="footer">
+<p>© 2026 MotoCompare</p>
+</footer>
+
+</body>
+</html>

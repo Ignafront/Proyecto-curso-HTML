@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moto Compare - Contacto</title>
+<link rel="icon" href="favicon.ico">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0f0f10;
+    color: #e5e5e5;
+}
+
+h1 {
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    padding: 15.5px;
+    color: #111;
+    text-align: center;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    background: #1a1a1d;
+}
+
+nav a {
+    display: block;
+    padding: 14px 20px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: #ff7a18;
+    color: #111;
+}
+
+.intro {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.intro h2 {
+    color: #ff7a18;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    max-width: 600px;
+    margin: auto;
+    color: #cfcfcf;
+    line-height: 1.6;
+}
+
+.contacto-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 30px 20px;
+}
+
+.info {
+    max-width: 380px;
+}
+
+.info h3 {
+    color: #ffb347;
+    margin-bottom: 10px;
+}
+
+.info p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #cfcfcf;
+}
+
+.formulario {
+    width: 100%;
+    max-width: 400px;
+    background: #1a1a1d;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #ffb347;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #0f0f10;
+    color: #e5e5e5;
+    transition: 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #ff7a18;
+    box-shadow: 0 0 5px rgba(255,122,24,0.5);
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.radio-group label {
+    font-size: 13px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    border: none;
+    color: #111;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 10px rgba(255,122,24,0.6);
+}
+
+.footer {
+    background: #1a1a1d;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>CONTACTO</h1>
+
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="caracteristicas.html">Características</a></li>
+<li><a href="comparar.html">Comparar</a></li>
+<li><a class="active" href="#">Contacto</a></li>
+</ul>
+</nav>
+
+<section class="intro">
+<h2>¿Tenés dudas o querés asesoramiento?</h2>
+<p>
+Podés escribirnos para consultas, recomendaciones o colaboraciones.
+Respondemos lo antes posible.
+</p>
+</section>
+
+<div class="contacto-container">
+
+<div class="info">
+<h3>Contacto directo</h3>
+<p>
+Si estás comparando motos y no sabés cuál elegir, podés enviarnos tu consulta.
+Te ayudamos según tu presupuesto y uso.
+</p>
+
+<p>
+También podés contactarnos por temas comerciales o sugerencias para mejorar la página.
+</p>
+</div>
+
+<form class="formulario">
+
+<label>Nombre</label>
+<input type="text" required>
+
+<label>Apellido</label>
+<input type="text" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>País</label>
+<select>
+<option>Uruguay</option>
+<option>Argentina</option>
+<option>Chile</option>
+<option>Bolivia</option>
+<option>Perú</option>
+<option>España</option>
+<option>Canadá</option>
+<option>Colombia</option>
+<option>Venezuela</option>
+<option>Paraguay</option>
+<option>Ecuador</option>
+</select>
+
+<label>Comentario</label>
+<textarea rows="4"></textarea>
+
+<label>Motivo</label>
+<div class="radio-group">
+<label><input type="radio" name="motivo"> Fan</label>
+<label><input type="radio" name="motivo"> Comercial</label>
+<label><input type="radio" name="motivo"> Consulta</label>
+<label><input type="radio" name="motivo"> Presupuesto</label>
+<label><input type="radio" name="motivo"> Otros</label>
+</div>
+
+<button type="submit">Enviar mensaje</button>
+
+</form>
+
+</div>
+
+<footer class="footer">
+<p>© 2026 MotoCompare</p>
+</footer>
+
+</body>
+</html>

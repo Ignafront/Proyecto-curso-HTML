@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moto Compare</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0f0f10;
+    color: #e5e5e5;
+}
+
+h1 {
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    padding: 20px;
+    text-align: center;
+    color: #111;
+    font-size: 26px;
+}
+
+ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    background: #1a1a1d;
+}
+
+li a {
+    display: block;
+    padding: 14px 20px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+li a:hover,
+.active {
+    background: #ff7a18;
+    color: #111;
+}
+
+h2 {
+    text-align: center;
+    margin: 30px 0 10px;
+    color: #ff7a18;
+}
+
+.comparador {
+    text-align: center;
+    margin: 25px auto;
+    max-width: 800px;
+}
+
+.comparador-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.comparador-opciones label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #1a1a1d;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #ffb347;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.comparador-opciones label:hover {
+    background: #222;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    border: none;
+    color: #111;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.barra-container {
+    width: 320px;
+    margin: 10px auto;
+    background: #222;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.barra {
+    height: 26px;
+    line-height: 26px;
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    color: #111;
+    text-align: center;
+    font-size: 13px;
+}
+
+#resultado {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.resultado-card {
+    display: inline-block;
+    background: #1a1a1d;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+}
+
+.resultado-card img {
+    display: block;
+    margin: 0 auto 12px;
+    width: 260px;
+    height: 180px;
+    object-fit: contain;
+    background: #111;
+    border-radius: 10px;
+
+    box-shadow: 0 0 20px rgba(255,122,24,0.7),
+                0 0 40px rgba(255,179,71,0.3);
+}
+
+.footer {
+    background: #1a1a1d;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>COMPARADOR DE MOTOS</h1>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="caracteristicas.html">Características</a></li>
+<li><a class="active" href="#">Comparar</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+
+<h2>Configurá tu búsqueda</h2>
+
+<div class="comparador">
+
+<div class="comparador-opciones">
+<label><input type="checkbox" value="rendimiento"> Rendimiento</label>
+<label><input type="checkbox" value="consumo"> Consumo</label>
+<label><input type="checkbox" value="tecnologia"> Tecnología</label>
+<label><input type="checkbox" value="comodidad"> Comodidad</label>
+<label><input type="checkbox" value="precio"> Precio</label>
+<label><input type="checkbox" value="valor"> Calidad / Precio</label>
+</div>
+
+<button onclick="compararMotos()">Comparar</button>
+
+</div>
+
+<div id="grafico"></div>
+<div id="resultado"></div>
+
+<script>
+
+function compararMotos() {
+
+    const checks = document.querySelectorAll('input:checked');
+
+    const motos = {
+        ns200: {nombre:"Pulsar NS200",potencia:24.5,velocidad:136,consumo:32,peso:156,tecnologia:6,precio:4200,img:"/assets/img/Pulsar-ns-200-ngra-01.webp"},
+        apache:{nombre:"Apache RTR 200",potencia:20.5,velocidad:130,consumo:38,peso:152,tecnologia:9,precio:4500,img:"/assets/img/APACHE-RTR-200-FI-NEGRO-DORADO-2.webp"},
+        fz25:{nombre:"Yamaha FZ 25",potencia:20.8,velocidad:135,consumo:40,peso:153,tecnologia:7,precio:4800,img:"/assets/img/fz25.webp"},
+        duke200:{nombre:"KTM Duke 200",potencia:25,velocidad:140,consumo:30,peso:159,tecnologia:8,precio:5500,img:"/assets/img/duke200.webp"}
+    };
+
+    let puntajes = {};
+    for (let key in motos) puntajes[key] = 0;
+
+    checks.forEach(c => {
+        for (let key in motos) {
+            let m = motos[key];
+
+            switch(c.value) {
+                case "rendimiento": puntajes[key] += m.potencia + m.velocidad; break;
+                case "consumo": puntajes[key] += m.consumo; break;
+                case "tecnologia": puntajes[key] += m.tecnologia; break;
+                case "comodidad": puntajes[key] += (200 - m.peso); break;
+                case "precio": puntajes[key] += (6000 - m.precio)/100; break;
+                case "valor": puntajes[key] += m.potencia / m.precio * 1000; break;
+            }
+        }
+    });
+
+    let ganador = Object.keys(puntajes).reduce((a,b)=> puntajes[a]>puntajes[b]?a:b);
+    let max = Math.max(...Object.values(puntajes));
+
+    let graficoHTML = "";
+    for (let key in motos) {
+        graficoHTML += `
+        <div class="barra-container">
+            <div class="barra" style="width:${(puntajes[key]/max)*100}%">
+                ${motos[key].nombre}
+            </div>
+        </div>`;
+    }
+
+    document.getElementById("grafico").innerHTML = graficoHTML;
+
+    document.getElementById("resultado").innerHTML = `
+        <div class="resultado-card">
+            <img src="${motos[ganador].img}">
+            🏆 <b>${motos[ganador].nombre}</b>
+        </div>`;
+}
+
+</script>
+
+<footer class="footer">
+<p>© 2026 MotoCompare</p>
+</footer>
+
+</body>
+</html>
